@@ -1525,3 +1525,7 @@ body.modal-open {
 }
 /* END: Fix for "Fund a Specific Need" layout */
 
+
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-animate { opacity: 1 !important; transform: none !important; transition: none !important; }
+        }
