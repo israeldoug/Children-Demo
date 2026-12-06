@@ -1,75 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Donate | Children's Hope</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Google Fonts for consistency -->
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="donate.css">
-  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donate | Children's Hope</title>
+<script>document.documentElement.className="js"</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="donate.css">
 </head>
 <body>
-    <div class="bg-animation">
-        <div class="bg-animation__circle"></div>
-        <div class="bg-animation__circle"></div>
-        <div class="bg-animation__circle"></div>
-    </div>
-    <header class="main-header">
-        <a href="index.html" class="logo">Children's Hope</a>
-        <a href="index.html" class="back-home-btn">Back to Home</a>
-    </header>
-    <div class="donate-main">
-        <div class="donate-container">
-            <h1>Make a Donation</h1>
-            <p>Your support helps us provide education, meals, and healthcare for children in need. Every contribution counts!</p>
-          <!-- Replace the existing form content with this -->
-<form class="donate-form" id="donateForm" autocomplete="off">
-    <label for="goal">Fund a Specific Need (optional)</label>
+<header class="bar">
+  <a class="logo" href="index.html">Children's Hope</a>
+  <a class="back" href="index.html">← Back to home</a>
+</header>
+
+<main>
+  <h1>Make a donation</h1>
+  <p class="lede">Your gift provides education, meals and healthcare for children in need. Every contribution counts.</p>
+
+  <form id="form" novalidate>
+    <label for="goal">Fund a specific need (optional)</label>
     <select id="goal" name="goal">
-        <option value="">-- Select a goal --</option>
-        <option value="uniforms">School Uniforms for 50 Children</option>
-        <option value="meals">A Week of Nutritious Meals</option>
-        <option value="medical">Essential Medical Supplies</option>
-        <option value="books">Books & Learning Materials</option>
+      <option value="">Where it's needed most</option>
+      <option value="uniforms">School uniforms for 50 children</option>
+      <option value="meals">A week of nutritious meals</option>
+      <option value="medical">Essential medical supplies</option>
+      <option value="books">Books and learning materials</option>
     </select>
 
-    <label>Donation Amount</label>
-    <div class="amount-options">
-        <button type="button" class="amount-btn" data-amount="100">₦100</button>
-        <button type="button" class="amount-btn" data-amount="500">₦500</button>
-        <button type="button" class="amount-btn" data-amount="0">Other</button>
-    </div>
-    <input type="number" id="customAmount" name="amount" min="100" step="100" placeholder="Enter amount (₦)" required style="display:none;">
-    <!-- Add this right after the customAmount input -->
+    <fieldset>
+      <legend>Donation amount (₦)</legend>
+      <div class="amounts">
+        <label><input type="radio" name="amt" value="1000"><span>₦1,000</span></label>
+        <label><input type="radio" name="amt" value="5000"><span>₦5,000</span></label>
+        <label><input type="radio" name="amt" value="10000"><span>₦10,000</span></label>
+        <label><input type="radio" name="amt" value="25000"><span>₦25,000</span></label>
+        <label><input type="radio" name="amt" value="other"><span>Other</span></label>
+      </div>
+      <div id="other">
+        <label for="custom">Amount in naira</label>
+        <input id="custom" type="number" min="100" step="50" inputmode="numeric">
+      </div>
+    </fieldset>
 
-    <!-- Add this new button -->
-    <button type="submit" class="submit-btn continue-btn">Continue</button>
+    <label for="email">Email for your receipt (optional)</label>
+    <input id="email" type="email" autocomplete="email">
 
-    
-    
-    <!-- Replace the bank-details div with this updated version -->
-    <div class="bank-details" style="display: none;">
-        <h3>Bank Transfer Details</h3>
-        <div class="bank-info">
-            <p><strong>Bank Name:</strong> First Bank of Nigeria</p>
-            <p><strong>Account Name:</strong> Children's Hope Foundation</p>
-            <p><strong>Account Number:</strong> 1234567890</p>
-            
-        </div>
-        <div class="transfer-instructions">
-            <p>1. Make a transfer to the account above</p>
-            <p>2. Click "I've Made the Transfer" button below</p>
-        </div>
-        <button type="button" class="submit-btn">I've Made the Transfer</button>
-    </div>
-</form>
-        </div>
-    </div>
-    <footer style="background-color: #333; color: white; text-align: center; padding: 20px; margin-top: 50px;">
-        <p>&copy; 2025 Children's Hope Foundation. All rights reserved.</p>
-    </footer>
-    <script src="donate.js"></script>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Continue</button>
+  </form>
+
+  <!-- Visible without JS; JS hides it until the form is completed -->
+  <section id="bank" tabindex="-1">
+    <h2>Bank transfer details</h2>
+    <dl>
+      <dt>Bank name</dt><dd>First Bank of Nigeria</dd>
+      <dt>Account name</dt><dd>Children's Hope Foundation</dd>
+      <!-- REPLACE with the real account number -->
+      <dt>Account number</dt><dd><span id="acct">1234567890</span> <button type="button" id="copy" class="ghost">Copy</button></dd>
+      <dt>Amount</dt><dd id="sum">Your chosen amount</dd>
+      <dt>Reference</dt><dd id="ref">Your full name</dd>
+    </dl>
+    <ol>
+      <li>Transfer to the account above and use the reference as your narration.</li>
+      <li>Come back and tap “I've made the transfer”.</li>
+    </ol>
+    <button class="btn" type="button" id="done">I've made the transfer</button>
+    <p id="thanks" role="status" hidden></p>
+  </section>
+</main>
+
+<footer><p>© <span id="yr">2026</span> Children's Hope Foundation. All rights reserved.</p></footer>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const goal = $('#goal'), custom = $('#custom'), other = $('#other'), bank = $('#bank'), err = $('#err');
+  let ref = '';
+
+  // Preselect the need chosen on the homepage (?goal=meals)
+  const q = new URLSearchParams(location.search).get('goal');
+  if (q && [...goal.options].some(o => o.value === q)) goal.value = q;
+
+  bank.hidden = true;
+  other.hidden = true;
+  document.querySelectorAll('[name=amt]').forEach(r => r.addEventListener('change', () => {
+    other.hidden = r.value !== 'other';
+    if (!other.hidden) custom.focus();
+  }));
+
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const c = document.querySelector('[name=amt]:checked');
+    const amt = c ? (c.value === 'other' ? +custom.value : +c.value) : 0;
+    if (!amt || amt < 100) { err.textContent = 'Choose an amount of at least ₦100.'; return; }
+    err.textContent = '';
+    ref = 'CH-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+    $('#sum').textContent = '₦' + amt.toLocaleString('en');
+    $('#ref').textContent = ref;
+    bank.hidden = false;
+    bank.scrollIntoView({ behavior: rm ? 'auto' : 'smooth' });
+    bank.focus({ preventScroll: true });
+  });
+
+  $('#copy').addEventListener('click', e => {
+    navigator.clipboard?.writeText($('#acct').textContent).then(() => { e.target.textContent = 'Copied'; }).catch(() => {});
+  });
+
+  $('#done').addEventListener('click', e => {
+    e.target.hidden = true;
+    const t = $('#thanks');
+    t.textContent = 'Thank you! We will match your transfer using reference ' + (ref || 'your name') + '.';
+    t.hidden = false;
+  });
+
+  $('#yr').textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
